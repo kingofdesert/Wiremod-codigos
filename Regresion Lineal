@@ -1,0 +1,38 @@
+@name 
+@inputs 
+@outputs 
+@persist 
+@trigger none 
+@strict
+
+if (first() | duped()){
+R=array(2.5,3,3.5,6,4.5,5,5.5,4,6.5,7)
+B=0
+H=0
+W=0
+Y=array(0,0,0,0,0,0,0,0,0,0)
+Resu=10
+Res=0
+}
+runOnTick(1)
+
+for(I=1,10,1){
+    Y[I,number]=I*W+B
+    Res=Res+(Y[I,number]-R[I,number])^2
+}
+        
+     Resu=Res/10
+     print(Resu)
+   if (Resu>1){
+    W=W+0.1
+    Res=0
+    if(W>1){
+        W=0
+        B=B+1
+    }
+}
+   else{
+    break
+}   
+   
+
